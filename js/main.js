@@ -84,7 +84,7 @@ K.start = async function () {
     const g_v = gs / Math.max(V, 35), qp = g_v * (S.n - cp * cb), wC = clamp(qp + 2.6 * (aC - S.alpha), -0.7, 1.15) * sm(12, 60, V), rC = g_v * cp * Math.sin(S.bank) * sm(12, 60, V) + S.beta * 2.2 + rud * 0.32;
     S.p += (pC - S.p) * Math.min(1, dt * 6.5); S.w += (wC - S.w) * Math.min(1, dt * 7); S.r += (rC - S.r) * Math.min(1, dt * 5);
     // Yer teması
-    const gh = K.ground(S.pos.x, S.pos.z), rel = S.pos.y - gh - K.GEAR_H; S.agl = S.pos.y - gh;
+    const gh = K.ground(S.pos.x, S.pos.z) + (Math.hypot(S.pos.x - K.FX, S.pos.z - K.FZ) < 2100 ? 0.12 : 0), rel = S.pos.y - gh - K.GEAR_H; S.agl = S.pos.y - gh;
     if (rel <= 0.02 && S.vel.y < 0.4) {
       const onR = Math.hypot(S.pos.x - K.FX, S.pos.z - K.FZ) < 2100;
       if (sys.gear < 0.95 || S.vel.y < -7.5 || Math.abs(S.bank) > 0.42 || (!onR && V > 25)) { crash(K.city && K.city.water(S.pos.x, S.pos.z)); return; }
@@ -294,7 +294,7 @@ K.start = async function () {
     hudT -= dt; if (hudT <= 0) { hudT = 0.1; $('hV').textContent = Math.round(S.V * 1.94384); $('hM').textContent = S.mach.toFixed(2).replace('.', ','); $('hA').textContent = (Math.round(S.pos.y * 3.28084 / 10) * 10).toLocaleString('tr-TR'); $('hH').textContent = String(Math.round(((S.hdg / D2R) + 360) % 360) % 360).padStart(3, '0'); $('hG').textContent = (S.ground ? 1 : S.n).toFixed(1).replace('.', ','); if (watch) setThr(S.thr); if (!watch && !S.ground && S.agl < (K.city ? 110 : 160) && S.vel.y < -14 && !sys.gear) toast('Alçalıyorsun, burnu kaldır.'); }
   }
   function loop(t) {
-    requestAnimationFrame(loop); let dt = (t - last) / 1000; last = t; if (dt > 0.25) dt = 0.016; if (document.hidden || K.stop) return;
+    requestAnimationFrame(loop); let dt = (t - last) / 1000; last = t; if (dt > 0.25 || dt < 0) dt = 0.016; // ilk karede zaman geriye gidebilir if (document.hidden || K.stop) return;
     if (dt > 0.03) { slowF++; okF = 0; } else { okF++; if (okF > 30) slowF = 0; } if (slowF > 40 && pr > 0.8) { pr = Math.max(0.8, pr * 0.82); slowF = 0; if (GP) GP.scaleClouds(0.85); if (K.city) K.city.slim(); size(); }
     advance(dt * (slow ? 0.25 : 1)); draw();
   }

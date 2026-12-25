@@ -11,7 +11,7 @@ window.K = window.K || {};
   K.uvTop = (s, x) => uv(s, 7 - x);
   K.uvBot = (s, x) => uv(s, 21 + x);
   K.uvSide = (s, y, right) => right ? uv(AW - s, 28 + 1.7 - y) : uv(s, 31.6 + 1.7 - y);
-  K.uvFin = (s, h, nosR) => nosR ? uv(5.6 - (s - 13.6), 35.2 + 3.3 - h) : uv(6 + (s - 13.6), 35.2 + 3.3 - h);
+  K.uvFin = (s, h, nosR) => nosR ? uv(5.6 - (s - 13.4), 35.2 + 3.3 - h) : uv(6 + (s - 13.4), 35.2 + 3.3 - h);
   K.uvEdge = () => uv(13, 36.5);    // hava alığı dudağı ve kanopi çerçevesi rengi
   K.uvPlain = () => uv(16, 36.5);   // pilon rengi
 
@@ -87,7 +87,7 @@ window.K = window.K || {};
   // ---------- Ülkeler ve hazır boyalar ----------
   // c: dört üst yüzey rengi, u: alt yüzey, r: radom, e: kenar (alık dudağı, kanopi çerçevesi)
   K.LIVERIES = [
-    { id: 'p1', g: 'Orijinal', name: 'P1, boyasız beyaz', pat: 'proto', c: ['#e6e5dd', '#c9c5b7', '#c9c62f', '#2b2e33'], u: '#d9d8cf', r: '#3c414f', e: '#c4c22d', ins: 'tr', bare: true, txt: 'P1', wear: 0.35, gloss: 0.45, fin: 1 },
+    { id: 'p1', g: 'Orijinal', name: 'P1, boyasız beyaz', pat: 'proto', c: ['#e6e5dd', '#c9c5b7', '#cbc64c', '#474a4e'], u: '#d9d8cf', r: '#3c414f', e: '#c9c44a', ins: 'tr', bare: true, txt: 'TUS-A001', wear: 0.35, gloss: 0.45, fin: 1 },
     { id: 'thk', g: 'Türkiye', name: 'THK, iki ton gri', pat: 'two', c: ['#7d868d', '#596269', '#7d868d', '#596269'], u: '#98a1a7', r: '#6a7379', e: '#5c656b', ins: 'tr', txt: '26-001', wear: 0.25, gloss: 0.3, side: 'TÜRK HAVA KUVVETLERİ' },
     { id: 'thk2', g: 'Türkiye', name: 'THK, koyu düşük iz', pat: 'digital', c: ['#50585e', '#3f474d', '#626c73', '#33393e'], u: '#5d666c', r: '#3b4247', e: '#4a5258', ins: 'tr', low: true, bare: true, txt: '26-002', wear: 0.25, gloss: 0.32 },
     { id: 'thk3', g: 'Türkiye', name: 'Tören, kırmızı beyaz', pat: 'band', c: ['#c4121f', '#f3f1ec', '#f3f1ec', '#8f0c16'], u: '#f0eee8', r: '#f3f1ec', e: '#f3f1ec', ins: 'tr', txt: '1923', wear: 0.05, gloss: 0.75 },
@@ -189,8 +189,8 @@ window.K = window.K || {};
     bot: [c => c.setTransform(c.ppm, 0, 0, c.ppm, 0, 21 * c.ppm), 0, 14, 20.5, 14],
     sR: [c => c.setTransform(-c.ppm, 0, 0, -c.ppm, AW * c.ppm, 29.7 * c.ppm), 0, 28, 20.5, 3.6],
     sL: [c => c.setTransform(c.ppm, 0, 0, -c.ppm, 0, 33.3 * c.ppm), 0, 31.6, 20.5, 3.6],
-    fR: [c => c.setTransform(-c.ppm, 0, 0, -c.ppm, 19.2 * c.ppm, 38.5 * c.ppm), 0, 35.2, 5.6, 3.4],
-    fL: [c => c.setTransform(c.ppm, 0, 0, -c.ppm, -7.6 * c.ppm, 38.5 * c.ppm), 6, 35.2, 5.6, 3.4]
+    fR: [c => c.setTransform(-c.ppm, 0, 0, -c.ppm, 19 * c.ppm, 38.5 * c.ppm), 0, 35.2, 5.6, 3.4],
+    fL: [c => c.setTransform(c.ppm, 0, 0, -c.ppm, -7.4 * c.ppm, 38.5 * c.ppm), 6, 35.2, 5.6, 3.4]
   };
   function region(c, id, fn) {
     const r = REG[id], p = c.ppm;
@@ -228,7 +228,7 @@ window.K = window.K || {};
       for (const m of [1, -1]) {
         L([[5.6, 1.9 * m], [9.7, 2.2 * m]]); L([[9.7, 2.3 * m], [16, 2.3 * m]]);
         // Kanat: hücum ve firar kenarı parçaları, kirişler
-        L([[10.15, 2.32 * m], [13.6, 6.5 * m]]); L([[14.75, 2.6 * m], [14.0, 6.35 * m]]);
+        L([[10.15, 2.32 * m], [13.6, 6.5 * m]]); L([[15.02, 2.8 * m], [14.12, 6.4 * m]]);
         L([[14.35, 4.55 * m], [15.4, 4.6 * m]]); L([[11.9, 2.4 * m], [13.5, 5.2 * m]]);
         L([[13.2, 2.35 * m], [13.9, 5.5 * m]]); L([[11.4, 3.7 * m], [14.5, 3.6 * m]]); L([[12.8, 5.3 * m], [14.2, 5.25 * m]]);
         L([[17.0, 2.9 * m], [19.6, 3.1 * m]]); L([[17.4, 2.2 * m], [18.4, 4.8 * m]]); L([[17.9, 3.9 * m], [19.4, 4.0 * m]]);
@@ -238,7 +238,7 @@ window.K = window.K || {};
       riv();
       for (const s of [17.38, 17.47, 18.07, 18.17, 18.74]) L([[s, -0.4], [s, 0.4]]); for (const m of [1, -1]) L([[17.1, 0.35 * m], [17.45, 0.33 * m], [18.05, 0.18 * m], [18.76, 0.12 * m]]);
       for (const s of [6.18, 7.3, 8.58, 9.3, 10.3, 11.48, 12.2, 13.1, 14.28, 15.48]) L([[s, -2.2], [s, 2.2]]);
-      for (const m of [1, -1]) { for (const x of [0.7, 1.4, 1.95]) L([[6.2, x * m], [16.4, x * m]]); L([[10.35, 2.4 * m], [13.7, 6.4 * m]]); L([[14.6, 2.6 * m], [13.9, 6.3 * m]]); L([[12.1, 2.4 * m], [13.65, 5.2 * m]]); L([[11.4, 3.78 * m], [14.5, 3.68 * m]]); L([[12.8, 5.38 * m], [14.2, 5.33 * m]]); L([[17.2, 2.4 * m], [18.2, 4.7 * m]]); }
+      for (const m of [1, -1]) { for (const x of [0.7, 1.4, 1.95]) L([[6.2, x * m], [16.4, x * m]]); L([[10.35, 2.4 * m], [13.7, 6.4 * m]]); L([[14.88, 2.7 * m], [13.98, 6.4 * m]]); L([[12.1, 2.4 * m], [13.65, 5.2 * m]]); L([[11.4, 3.78 * m], [14.5, 3.68 * m]]); L([[12.8, 5.38 * m], [14.2, 5.33 * m]]); L([[17.2, 2.4 * m], [18.2, 4.7 * m]]); }
     });
     region(c, 'bot', () => {
       main();
@@ -248,7 +248,7 @@ window.K = window.K || {};
       // Silah yuvası kapakları
       for (const m of [1, -1]) {
         c.strokeRect(6.85, m > 0 ? 0.05 : -0.99, 4.4, 0.94); L([[6.85, 0.52 * m], [11.25, 0.52 * m]]);
-        L([[12, 1.0 * m], [16.6, 0.95 * m]]); L([[10.15, 2.32 * m], [13.6, 6.5 * m]]); L([[14.75, 2.6 * m], [14.0, 6.35 * m]]);
+        L([[12, 1.0 * m], [16.6, 0.95 * m]]); L([[10.15, 2.32 * m], [13.6, 6.5 * m]]); L([[15.02, 2.8 * m], [14.12, 6.4 * m]]);
         L([[14.35, 4.55 * m], [15.4, 4.6 * m]]); L([[13.2, 2.35 * m], [13.9, 5.5 * m]]); L([[11.4, 3.7 * m], [14.5, 3.6 * m]]);
         L([[17.0, 2.9 * m], [19.6, 3.1 * m]]); L([[17.4, 2.2 * m], [18.4, 4.8 * m]]);
         c.strokeRect(13.0, 1.4 * m - 0.2, 0.5, 0.4); c.strokeRect(14.9, 0.4 * m - 0.15, 0.5, 0.3);
@@ -257,7 +257,7 @@ window.K = window.K || {};
       riv();
       for (const s of [17.47, 17.95, 18.7]) L([[s, -0.4], [s, 0.4]]);
       for (const s of [6.2, 12.0, 13.8, 14.7, 15.8, 16.3]) L([[s, -1.7], [s, 1.7]]);
-      for (const m of [1, -1]) { L([[6, 1.12 * m], [16.5, 1.1 * m]]); L([[10.35, 2.4 * m], [13.7, 6.4 * m]]); L([[14.6, 2.6 * m], [13.9, 6.3 * m]]); }
+      for (const m of [1, -1]) { L([[6, 1.12 * m], [16.5, 1.1 * m]]); L([[10.35, 2.4 * m], [13.7, 6.4 * m]]); L([[14.88, 2.7 * m], [13.98, 6.4 * m]]); }
     });
     for (const id of ['sR', 'sL']) region(c, id, () => {
       main();
@@ -273,10 +273,11 @@ window.K = window.K || {};
     });
     for (const id of ['fR', 'fL']) region(c, id, () => {
       main();
-      L([[14.2, 0.16], [17.4, 0.16]]); L([[16.1, 0.12], [17.72, 2.98]]); L([[16.45, 2.5], [18.4, 2.5]]);
-      L([[14.9, 0.7], [16.4, 0.7]]); L([[15.6, 1.5], [16.9, 1.5]]); L([[15.0, 0.2], [16.6, 2.5]]);
+      L([[14.0, 0.61], [16.8, 0.61]]); L([[15.9, 0.64], [16.8, 2.98]]); L([[16.55, 2.78], [17.5, 2.78]]); L([[16.45, 0.64], [17.2, 2.78]]);
+      L([[15.0, 0.02], [15.0, 0.6]]); L([[14.95, 1.62], [16.0, 1.62]]);
       riv();
-      L([[14.5, 0.24], [17.2, 0.24]]); L([[15.95, 0.12], [17.55, 2.98]]); L([[15.1, 0.78], [16.4, 0.78]]); L([[15.7, 1.58], [16.9, 1.58]]); L([[14.6, 0.2], [16.3, 2.5]]);
+      L([[14.1, 0.68], [15.6, 0.68]]); L([[13.9, 0.54], [16.8, 0.54]]); L([[15.5, 0.68], [16.4, 2.98]]); L([[14.9, 1.55], [16.0, 1.55]]); L([[14.25, 0.68], [15.75, 2.9]]); L([[14.8, 0.68], [15.35, 1.55]]); L([[15.15, 0.68], [15.6, 1.55]]);
+      for (const h of [1.05, 1.4, 1.75, 2.1, 2.45]) L([[16.62 + (h - 1.05) * 0.35, h], [15.68 + h * 0.39 + 0.36, h - 0.06]]);
     });
     c.setLineDash([]);
   }
@@ -293,8 +294,8 @@ window.K = window.K || {};
       else if (id === 'bot') { s = px; l = py - 7; }
       else if (id === 'sR') { s = AW - px; l = W(s) - (1.7 - py); }
       else if (id === 'sL') { s = px; l = -(W(s) - (1.7 - py)); }
-      else if (id === 'fR') { s = 19.2 - px; l = 9 + 3.3 - py; }
-      else { s = px + 13.6; l = -(9 + 3.3 - py); }
+      else if (id === 'fR') { s = 19 - px; l = 9 + 3.3 - py; }
+      else { s = px + 13.4; l = -(9 + 3.3 - py); }
       const k = id === 'bot' && !cfg.wrap ? und : cols[P.f(s, l, z) % 4], o = (j * w + i) * 4;
       d[o] = k[0]; d[o + 1] = k[1]; d[o + 2] = k[2]; d[o + 3] = 255;
     }
@@ -315,11 +316,11 @@ window.K = window.K || {};
     const [base, comp, prim, blk] = cfg.c;
     g.fillStyle = base; g.fillRect(0, 0, cv.width, cv.height);
     region(g, 'bot', () => { g.fillStyle = cfg.u; g.fillRect(0, -7, 20.5, 14); });
-    const wing = [[10.3, 2.35], [13.55, 6.3], [14.0, 6.3], [14.7, 2.6], [14.7, 2.35]];
+    const wing = [[10.3, 2.35], [13.55, 6.3], [14.1, 6.4], [15.0, 2.8], [15.0, 2.35]];
     for (const id of ['top', 'bot']) region(g, id, () => {
       g.fillStyle = comp; both(g, wing, () => g.fill());
       g.strokeStyle = blk; g.lineWidth = 0.06; both(g, [[10.2, 2.45], [13.45, 6.35]], () => g.stroke());
-      g.setLineDash([0.5, 0.1]); both(g, [[14.78, 2.7], [14.05, 6.3]], () => g.stroke()); g.setLineDash([]);
+      g.setLineDash([0.5, 0.1]); both(g, [[15.05, 2.9], [14.13, 6.5]], () => g.stroke()); g.setLineDash([]);
       g.strokeStyle = prim; g.lineWidth = 0.07; both(g, [[9.65, 2.2], [9.95, 2.62]], () => g.stroke());
     });
     region(g, 'top', () => {
@@ -331,22 +332,23 @@ window.K = window.K || {};
       both(g, [[16.75, 0.4], [16.6, 0.7], [16.75, 0.95], [16.6, 1.2], [16.75, 1.45], [16.6, 1.75], [17.1, 1.8], [17.1, 0.4]], () => g.fill());
       g.fillStyle = blk; g.beginPath(); g.ellipse(14.6, 0.18, 0.1, 0.08, 0, 0, 7); g.ellipse(14.6, -0.18, 0.1, 0.08, 0, 0, 7); g.fill();
     });
-    // Motor yanı kirişlerin arka ucu: koyu metal
-    for (const id of ['top', 'bot']) region(g, id, () => { g.fillStyle = '#34373d'; both(g, [[17.6, 1.5], [17.6, 2.1], [19.3, 2.1], [19.3, 1.5]], () => g.fill()); });
-    region(g, 'bot', () => { g.fillStyle = '#8d9196'; g.fillRect(17.0, -0.45, 1.8, 0.9); g.fillStyle = prim; both(g, [[16.6, 0.3], [16.6, 1.7], [17.1, 1.7], [17.1, 0.3]], () => g.fill()); });
+    region(g, 'bot', () => { g.fillStyle = '#8d9196'; g.fillRect(17.0, -0.45, 1.8, 0.9); g.fillStyle = '#7f7c74'; both(g, [[15.75, 0.45], [15.6, 1.1], [15.75, 1.8], [16.62, 1.8], [16.62, 0.45]], () => g.fill()); g.fillStyle = prim; both(g, [[16.6, 0.3], [16.6, 1.74], [17.1, 1.74], [17.1, 0.3]], () => g.fill()); });
     for (const id of ['sR', 'sL']) region(g, id, () => {
       g.fillStyle = mix(base, '#b9b8b0', 0.45); g.fillRect(1.8, -1.3, 15.3, 1.5);
-      g.fillStyle = prim; poly(g, [[5.6, 0.2], [5.95, 0.2], [6.05, -1.3], [5.6, -1.3]]); g.fill(); g.fillRect(4.35, -1.3, 0.28, 1.5); g.fillRect(16.65, -1.2, 0.5, 1.5);
+      g.fillStyle = prim; poly(g, [[5.7, 0.2], [5.88, 0.2], [6.24, -1.3], [5.7, -1.3]]); g.fill(); poly(g, [[4.52, 0.3], [4.9, 0.3], [5.62, -1.3], [5.24, -1.3]]); g.fill(); g.fillRect(16.65, -1.2, 0.5, 0.8); g.fillStyle = '#7f7c74'; g.fillRect(15.75, -1.2, 0.9, 0.62);
       g.fillStyle = '#8d9196'; g.fillRect(17.0, -0.6, 1.8, 0.62); g.fillStyle = base; g.fillRect(17.0, 0.02, 1.8, 0.4); // kuyruk uzantısı: beyaz üst, gri alt
       g.strokeStyle = prim; g.lineWidth = 0.05; poly(g, [[5.6, 0.02], [9.6, -0.02]]); g.stroke();
     });
     for (const id of ['fR', 'fL']) region(g, id, () => {
-      const strip = (a, b, c) => { g.fillStyle = c; poly(g, [[16.1 + a, 0.05], [17.78 + a, 3.05], [17.78 + b, 3.05], [16.1 + b, 0.05]]); g.fill(); };
-      strip(-0.12, 0.0, prim); strip(0.0, 0.17, blk);
-      g.fillStyle = blk; poly(g, [[16.05, 2.5], [17.45, 2.5], [17.8, 3.2], [16.2, 3.2]]); g.fill();
-      g.fillStyle = prim; poly(g, [[15.95, 2.42], [17.42, 2.42], [17.46, 2.5], [16, 2.5]]); g.fill();
-      g.strokeStyle = prim; g.lineWidth = 0.05; poly(g, [[14.2, 0.14], [17.4, 0.14]]); g.stroke();
-      g.fillStyle = blk; g.fillRect(14.2, 0, 0.5, 0.1);
+      // Dümen önünde siyah ve sarı şerit, uçta siyah anten kapağı, ön kenarda sarı takoz, dipte koyu parça
+      const hl = h => 15.64 + h * 0.39, le = h => 13.6 + h * 0.705, P = (c, p) => { g.fillStyle = c; poly(g, p); g.fill(); };
+      const strip = (a, b, c) => P(c, [[hl(0.61) + a, 0.61], [hl(3.05) + a, 3.05], [hl(3.05) + b, 3.05], [hl(0.61) + b, 0.61]]);
+      strip(-0.31, -0.19, prim); strip(-0.19, 0, blk);
+      P('#4a4d50', [[le(2.48) - 0.2, 2.48], [hl(2.48) - 0.31, 2.48], [hl(3.15) - 0.31, 3.15], [le(3.15) - 0.2, 3.15]]);
+      P(prim, [[le(2.36) - 0.2, 2.36], [le(2.36) + 0.4, 2.36], [le(2.48) + 0.4, 2.48], [le(2.48) - 0.2, 2.48]]);
+      g.strokeStyle = prim; g.lineWidth = 0.045; poly(g, [[14.25, 0.61], [15.7, 0.61]]); g.stroke(); poly(g, [[le(0.6), 0.6], [le(1.35), 1.35]]); g.stroke();
+      P('#5c5a50', [[le(0.2) - 0.1, 0.2], [le(0.2) + 0.24, 0.2], [le(0.56) + 0.14, 0.56], [le(0.56) - 0.1, 0.56]]);
+      P('#8f9285', [[15.32, 1.72], [15.39, 1.7], [15.62, 2.28], [15.55, 2.3]]);
     });
   }
 
@@ -354,15 +356,15 @@ window.K = window.K || {};
     const D = '#1b1e24';
     region(g, 'top', () => {
       g.fillStyle = D;
-      both(g, [[5.75, 1.35], [5.75, 1.62], [6.05, 1.68], [6.05, 1.4]], () => g.fill());
-      both(g, [[5.75, 0.98], [5.75, 1.14], [6.05, 1.18], [6.05, 1.02]], () => g.fill());
-      for (const m of [1, -1]) for (const x of [0.42, 0.82]) { g.beginPath(); g.arc(6.35, x * m, 0.075, 0, 7); g.fill(); }
-      g.beginPath(); g.arc(6.95, 0, 0.13, 0, 7); g.fill(); g.beginPath(); g.arc(11.1, 0.25, 0.12, 0, 7); g.fill();
+      both(g, [[5.9, 1.38], [5.9, 1.65], [6.18, 1.68], [6.18, 1.4]], () => g.fill());
+      both(g, [[5.88, 0.99], [5.88, 1.13], [6.2, 1.16], [6.2, 1.02]], () => g.fill());
+      for (const m of [1, -1]) for (const x of [0.42, 0.82]) { g.beginPath(); g.arc(6.47, x * m, 0.075, 0, 7); g.fill(); }
+      g.beginPath(); g.arc(6.95, 0, 0.13, 0, 7); g.fill(); g.beginPath(); g.arc(11.1, -0.3, 0.12, 0, 7); g.fill();
       g.strokeStyle = 'rgba(20,22,26,.55)'; g.lineWidth = 0.03; g.strokeRect(9.2, -0.28, 1.3, 0.56);
     });
     for (const id of ['sR', 'sL']) region(g, id, () => {
-      g.fillStyle = D; g.fillRect(2.5, -0.42, 0.22, 0.14); g.fillRect(6.5, -0.42, 0.32, 0.17);
-      g.strokeStyle = 'rgba(20,22,26,.5)'; g.lineWidth = 0.02; g.strokeRect(6.42, -0.47, 0.48, 0.27);
+      g.fillStyle = D; g.fillRect(1.98, -0.23, 0.13, 0.08); g.fillRect(1.98, -0.48, 0.13, 0.08); g.fillRect(6.5, -0.66, 0.34, 0.13);
+      g.strokeStyle = 'rgba(20,22,26,.5)'; g.lineWidth = 0.02; g.strokeRect(6.44, -0.71, 0.46, 0.23);
     });
   }
 
@@ -376,10 +378,15 @@ window.K = window.K || {};
     }
     const fl = FLAG[cfg.ins];
     for (const id of ['fR', 'fL']) {
-      if (fl) decal(g, id, 16.42, 1.98, 1, 0, c => fl(c, k, 0.66, 0.44));
-      else if (ro) decal(g, id, 16.42, 1.98, 0.24, 0, c => ro(c, k, under));
-      const t = (cfg.txt || '').slice(0, 10), dark = lum(cfg.c[0]) > 0.35 ? '#1d2024' : '#d8dde0';
-      decal(g, id, 15.75, 0.62, 1, 0, c => { c.fillStyle = under ? k(dark) : dark; c.font = '600 0.3px "Barlow Semi Condensed", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(t, 0, 0, 1.25); });
+      const pr = cfg.pat === 'proto', fs = pr ? 15.88 : 15.55, fh = pr ? 2.16 : 1.95, dark = lum(cfg.c[0]) > 0.35 ? '#1d2024' : '#d8dde0';
+      if (fl) decal(g, id, fs, fh, 1, 0, c => fl(c, k, pr ? 0.44 : 0.62, pr ? 0.29 : 0.41));
+      else if (ro) decal(g, id, fs, fh, 0.24, 0, c => ro(c, k, under));
+      if (pr) decal(g, id, 15.79, 1.88, 1, 0, c => { // üretici yazısı ve kanat işareti
+        c.fillStyle = '#1d2024'; c.font = '700 0.07px "Barlow Semi Condensed", sans-serif'; c.textAlign = 'right'; c.textBaseline = 'middle'; c.fillText('TÜRK HAVACILIK', 0.1, -0.03, 0.36); c.font = '500 0.055px "Barlow Semi Condensed", sans-serif'; c.fillText('UZAY SANAYİİ', 0.1, 0.045, 0.3);
+        poly(c, [[0.12, -0.05], [0.26, -0.1], [0.2, 0.07], [0.18, -0.03]], true); c.fill();
+      });
+      const t = (cfg.txt || '').slice(0, 10);
+      decal(g, id, pr ? 15.3 : 15.1, pr ? 1.07 : 0.92, 1, 0, c => { c.fillStyle = under ? k(dark) : dark; c.font = pr ? '500 0.22px "Barlow Semi Condensed", Arial, sans-serif' : '600 0.28px "Barlow Semi Condensed", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(t, 0, 0, 1.05); });
     }
     if (cfg.side) for (const id of ['sR', 'sL']) decal(g, id, 8.8, -0.2, 1, 0, c => { c.fillStyle = '#23282c'; c.font = '600 0.17px "Barlow Semi Condensed", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(cfg.side, 0, 0); });
     for (const id of ['sR', 'sL']) { // küçük kurtarma işaretleri
