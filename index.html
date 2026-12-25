@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>KAAN uçuş simülatörü</title>
+<meta name="claude:search" content="Tarayıcıda çalışan 3B KAAN savaş uçağı uçuş simülatörü. Uçuş gerçek kıyı ve yükseklik verisiyle kurulan İstanbul Boğazı üstünde ya da Ankara çevresinde başlar. Uçak dışarıdan izlenir ve uçurulur; iniş takımı, kanopi ve silah kapakları açılıp kapanır, mühimmat yüklenir, boyasız P1, Türk Hava Kuvvetleri ve başka ülkelerin boyaları ya da kişisel kamuflaj seçilir. WebGPU ile çalışır, istenirse klasik WebGL sürümüne geçilir. Three.js flight simulator, KAAN fighter jet, livery editor.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="view" aria-label="Uçuş görüntüsü. Sürükleyerek kamerayı döndür."></canvas>
+<div id="load"><h1>KAAN</h1><p id="loadT">Hazırlanıyor</p><div id="bar"><i></i></div></div>
+
+<div id="ui" hidden>
+  <header>
+    <dl id="hud">
+      <div><dt>Hız</dt><dd><b id="hV">0</b> kt</dd></div>
+      <div><dt>Mach</dt><dd><b id="hM">0</b></dd></div>
+      <div><dt>İrtifa</dt><dd><b id="hA">0</b> ft</dd></div>
+      <div><dt>Yön</dt><dd><b id="hH">0</b>°</dd></div>
+      <div><dt>Yük</dt><dd><b id="hG">1</b> g</dd></div>
+    </dl>
+    <div id="mode" role="group" aria-label="Uçuş kipi"><button id="bWatch" type="button">İzle</button><button id="bFly" type="button">Uçur</button></div>
+  </header>
+  <p id="toast" role="status"></p>
+
+  <nav id="side" aria-label="Görünüm">
+    <button id="bPaint" type="button">Boya ve ayar</button>
+    <button id="bCam" type="button">Kamera: <span id="camN">Sinema</span></button>
+  </nav>
+
+  <div id="deck">
+    <div id="sys" role="group" aria-label="Sistemler">
+      <button id="bGear" type="button" aria-pressed="false">Tekerlek</button>
+      <button id="bCan" type="button" aria-pressed="false">Kanopi</button>
+      <button id="bBay" type="button" aria-pressed="false">Silah kapağı</button>
+      <button id="bFire" type="button">Ateşle</button>
+    </div>
+    <div id="stick" aria-hidden="true"><i></i></div>
+    <div id="thr" role="slider" tabindex="0" aria-label="Gaz" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60"><span>Art yakıcı</span><u></u><i></i><b id="thrN">60</b></div>
+  </div>
+
+  <aside id="panel" aria-label="Ayarlar" hidden>
+    <div id="tabs" role="tablist"><button type="button" role="tab" data-t="boya">Boya</button><button type="button" role="tab" data-t="silah">Silah</button><button type="button" role="tab" data-t="ucus">Uçuş</button><button type="button" role="tab" data-t="kamera">Kamera</button><button id="bClose" type="button" aria-label="Ayarları kapat">Kapat</button></div>
+    <div id="body">
+      <section data-s="boya">
+        <div id="livs"></div>
+        <h2>Kendi kamuflajın</h2>
+        <label class="row">Desen <select id="fPat"></select></label>
+        <div id="cols"></div>
+        <label class="row">Amblem <select id="fIns"></select></label>
+        <label class="row">Kuyruk yazısı <input id="fTxt" type="text" maxlength="10" autocomplete="off"></label>
+        <label class="row">Desen sıklığı <input id="fScale" type="range" min="0.5" max="2.4" step="0.1"></label>
+        <label class="row">Yıpranma <input id="fWear" type="range" min="0" max="1" step="0.05"></label>
+        <label class="row">Parlaklık <input id="fGloss" type="range" min="0" max="1" step="0.05"></label>
+        <label class="chk"><input id="fLow" type="checkbox"> Amblemler düşük görünür</label>
+        <label class="chk"><input id="fWrap" type="checkbox"> Desen alt yüzeyi de kaplasın</label>
+        <label class="chk"><input id="fBare" type="checkbox"> Kanatta amblem olmasın</label>
+      </section>
+      <section data-s="silah">
+        <h2>Gövde içi yuvalar</h2><div class="opts" id="oInt"></div>
+        <h2>Kanat altı pilonlar</h2><div class="opts" id="oExt"></div>
+        <p id="left"></p>
+        <button id="bReload" type="button" class="wide">Yeniden yükle</button>
+      </section>
+      <section data-s="ucus">
+        <h2>Başlangıç şehri</h2><div class="opts" id="oCity"></div>
+        <h2>Nereden başlansın</h2>
+        <div class="opts"><button id="sAir" type="button">Havada</button><button id="sRwy" type="button">Pistte, kalkış</button><button id="sApp" type="button">Son yaklaşma</button><button id="sHigh" type="button">11 km, Mach 1,8 denemesi</button></div>
+        <h2>Hava ve ışık</h2><div class="opts" id="oSky"></div>
+        <h2>Grafik motoru</h2><div class="opts" id="oGfx"></div>
+        <p id="gfxS"></p>
+        <label class="chk"><input id="fSnd" type="checkbox"> Motor sesi</label>
+        <label class="chk"><input id="fInv" type="checkbox"> Yunuslama ters (yukarı itince tırman)</label>
+        <p id="credit"></p>
+        <h2>Klavye</h2>
+        <p>Oklar: yatış ve yunuslama. W ve S: gaz. A ve D: istikamet. G: tekerlek. K: kanopi. B: silah kapağı. Boşluk: ateş. C: kamera. O: izle. H: arayüzü gizle.</p>
+      </section>
+      <section data-s="kamera">
+        <div class="opts" id="oCam"></div>
+        <p>Görüntüyü sürükleyerek uçağın çevresinde dön, iki parmakla ya da tekerlekle yaklaş.</p>
+        <label class="chk"><input id="fSlow" type="checkbox"> Ağır çekim</label>
+        <button id="bHide" type="button" class="wide">Arayüzü gizle</button>
+      </section>
+    </div>
+  </aside>
+</div>
+<button id="bShow" type="button" hidden>Arayüzü göster</button>
+<script type="importmap">
+{"imports":{
+"three/webgpu":"https://cdn.jsdelivr.net/npm/three@0.184.0/build/three.webgpu.min.js",
+"three/tsl":"https://cdn.jsdelivr.net/npm/three@0.184.0/build/three.tsl.min.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.184.0/examples/jsm/"}}
+</script>
+<script>
+// Açılış: varsayılan motor WebGPU. Tarayıcı desteklemiyorsa ya da ayarda klasik seçiliyse WebGL sürümü yüklenir.
+(() => {
+  const bar = document.querySelector('#bar i'), txt = document.getElementById('loadT');
+  const three = ['https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js', 'https://unpkg.com/three@0.160.0/build/three.min.js'];
+  const add = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.body.append(s); });
+  const get = (box, k) => { try { return box().getItem(k); } catch (e) { return null; } };
+  window.kaanStep = (p, t) => { bar.style.width = p + '%'; txt.textContent = t; return new Promise(r => setTimeout(r, 30)); };
+  // Motor değiştir: adres sonundaki #webgl işareti, kayıt tutulamayan tarayıcılarda da seçimi taşır
+  const city0 = () => { let s = null; try { s = JSON.parse(get(() => localStorage, 'kaan-sim-1') || '{}').city; } catch (e) { /* bozuk kayıt */ } return s || (/ankara/.test(location.hash) ? 'ankara' : 'istanbul'); };
+  window.kaanEngine = (v, c) => { const h = [v === 'gl' ? 'webgl' : '', (c || city0()) === 'ankara' ? 'ankara' : ''].filter(Boolean).join('-'); try { history.replaceState(null, '', location.pathname + location.search + (h ? '#' + h : '')); } catch (e) { location.hash = h; } location.reload(); };
+  // WebGPU çalışırken hata olursa bu oturumda klasik sürüme dön
+  window.kaanFallback = why => { if (window.KAAN_DOWN) return; window.KAAN_DOWN = 1; try { sessionStorage.setItem('kaan-hata', why); } catch (e) { /* işaret yeter */ } window.kaanEngine('gl'); };
+  const wanted = () => { let s = null; try { s = JSON.parse(get(() => localStorage, 'kaan-sim-1') || '{}').gfx; } catch (e) { /* bozuk kayıt */ } const bad = get(() => sessionStorage, 'kaan-hata'); if (bad) { window.KAAN_WHY = bad; return 'gl'; } return s || (/webgl/.test(location.hash) ? 'gl' : 'gpu'); };
+  (async () => {
+    let gpu = false;
+    try {
+      await kaanStep(8, 'Ekran kartı denetleniyor');
+      if (wanted() === 'gpu') {
+        const ad = navigator.gpu ? await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' }).catch(() => null) : null;
+        if (ad) { gpu = true; await kaanStep(12, 'WebGPU motoru indiriliyor'); const [W, L] = await Promise.all([import('three/webgpu'), import('three/tsl')]); window.THREE = W; window.KAAN_TSL = L; await import('three/addons/tsl/display/BloomNode.js').then(m => { window.KAAN_BLOOM = m.bloom; }).catch(() => {}); }
+        else window.KAAN_WHY = 'Bu tarayıcı WebGPU desteklemiyor.';
+      }
+      if (!gpu) { await kaanStep(12, '3B kitaplık indiriliyor'); await add(three[0]).catch(() => add(three[1])); }
+      for (const f of [...(gpu ? ['gpu'] : []), 'livery', 'aircraft', ...(city0() === 'istanbul' ? ['city'] : []), 'world', 'main']) await add('js/' + f + '.js');
+      await K.start();
+    } catch (e) {
+      console.error(e); if (gpu) { txt.textContent = 'Klasik sürüme geçiliyor'; kaanFallback('WebGPU açılamadı.'); return; }
+      txt.textContent = window.THREE ? 'Simülatör açılamadı. Tarayıcın WebGL 2 desteklemiyor olabilir.' : '3B kitaplık indirilemedi. Bağlantını kontrol edip sayfayı yenile.';
+    }
+  })();
+})();
+</script>
+</body>
+</html>
