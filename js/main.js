@@ -9,9 +9,9 @@ K.start = async function () {
   const phone = Math.min(innerWidth, innerHeight) < 560 || /Android|iPhone|iPad/i.test(navigator.userAgent), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
   // ---------- Kayıtlı ayarlar ----------
-  const KEY = 'kaan-sim-1'; let opt = { v: 0, liv: 'thk2', cfg: null, int: 'aa', ext: 'none', sky: 'ilk', gfx: 'gpu', city: 'istanbul', inv: false, snd: false };
+  const KEY = 'kaan-sim-1'; let opt = { v: 0, liv: 'p1', cfg: null, int: 'aa', ext: 'none', sky: 'ilk', gfx: 'gpu', city: 'istanbul', inv: false, snd: false };
   try { Object.assign(opt, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { /* kayıt yoksa varsayılan */ }
-  if (!opt.v) { opt.v = 2; if (opt.liv === 'p1' && !opt.cfg) opt.liv = 'thk2'; } // yeni varsayılan boya
+  if (opt.v < 3) { opt.v = 3; if (opt.liv === 'thk2' && !opt.cfg) opt.liv = 'p1'; } // varsayılan boya yeniden boyasız P1; kişisel boya korunur
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(opt)); } catch (e) { /* özel pencere */ } };
   const base = id => JSON.parse(JSON.stringify(K.LIVERIES.find(l => l.id === id) || K.LIVERIES[0]));
   let cfg = opt.cfg && Array.isArray(opt.cfg.c) ? opt.cfg : base(opt.liv);
@@ -239,6 +239,15 @@ K.start = async function () {
   });
   $('gfxS').textContent = GP ? 'Şu an WebGPU çalışıyor: hacimli bulutlar, daha uzak görüş ve daha keskin gölgeler açık.' : 'Şu an klasik WebGL sürümü çalışıyor.' + (opt.gfx !== 'gl' ? ' ' + (window.KAAN_WHY || '') : '');
 
+  // Her şeyi sıfırla: kayıtlar silinir, sayfa ilk açılıştaki hâliyle yeniden yüklenir
+  const askReset = v => { $('bReset').hidden = v; $('rAsk').hidden = !v; $(v ? 'rNo' : 'bReset').focus({ preventScroll: true }); };
+  on('bReset', () => askReset(true)); on('rNo', () => askReset(false));
+  on('rYes', () => {
+    try { localStorage.removeItem(KEY); } catch (e) { /* özel pencere */ }
+    try { sessionStorage.removeItem('kaan-an'); sessionStorage.removeItem('kaan-hata'); sessionStorage.setItem('kaan-sifir', '1'); } catch (e) { /* kayıt yok */ }
+    window.kaanEngine('gpu', 'istanbul');
+  });
+
   // Boya sekmesi
   const NM = ['Ana renk', 'İkinci renk', 'Üçüncü renk', 'Dördüncü renk'], NP = ['Gövde', 'Kompozit', 'Astar', 'Koyu parça'], hex = v => /^#[0-9a-f]{6}$/i.test(v);
   { let h = ''; for (const g of [...new Set(K.LIVERIES.map(l => l.g))]) h += `<h2>${g}</h2><div class="livs">` + K.LIVERIES.filter(l => l.g === g).map(l => `<button type="button" data-id="${l.id}"><i style="background:linear-gradient(135deg,${l.c[0]} 0 38%,${l.c[1]} 38% 62%,${l.pat === 'proto' ? l.c[2] : l.pat === 'solid' || l.pat === 'two' ? l.c[1] : l.c[2]} 62% 78%,${l.u} 78%)"></i>${l.name}</button>`).join('') + '</div>'; $('livs').innerHTML = h; }
@@ -299,5 +308,6 @@ K.start = async function () {
   } catch (e) { /* kayıt yok */ } view.taz = view.az = 148;
   K.dbg = { draw, S, C, sys, view, advance, setWatch, setCam, place, gear, bay, canopy, fire, W, A, renderer, scene, cam, load, opt, form, startAt, setThr, size, pick: id => { cfg = base(id); K.paint(cfg, K.bodyW); A.map.needsUpdate = true; look(); } };
   advance(0.016); draw(); last = performance.now(); requestAnimationFrame(loop);
-  await step(100, 'Hazır'); $('load').style.opacity = 0; setTimeout(() => $('load').remove(), 700); toast(!GP && opt.gfx !== 'gl' ? (window.KAAN_WHY || 'WebGPU açılamadı.') + ' Klasik WebGL sürümü çalışıyor.' : watch ? 'Otopilot uçuyor. Kumandayı almak için Uçur düğmesine bas.' : GP ? 'WebGPU çalışıyor' : 'Klasik WebGL çalışıyor');
+  let zero = null; try { zero = sessionStorage.getItem('kaan-sifir'); sessionStorage.removeItem('kaan-sifir'); } catch (e) { /* kayıt yok */ }
+  await step(100, 'Hazır'); $('load').style.opacity = 0; setTimeout(() => $('load').remove(), 700); toast(!GP && opt.gfx !== 'gl' ? (window.KAAN_WHY || 'WebGPU açılamadı.') + ' Klasik WebGL sürümü çalışıyor.' : zero ? 'Her şey ilk ayarlara döndü.' : watch ? 'Otopilot uçuyor. Kumandayı almak için Uçur düğmesine bas.' : GP ? 'WebGPU çalışıyor' : 'Klasik WebGL çalışıyor');
 };

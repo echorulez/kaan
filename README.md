@@ -9,9 +9,10 @@ Tarayıcıda çalışan 3B KAAN savaş uçağı uçuş simülatörü. Uçuş, ge
 - **Başlangıç durumları:** Havada, pistte kalkış, son yaklaşma ve 11 km'de Mach 1,8 denemesi.
 - **Uçak sistemleri:** Açılıp kapanan iniş takımı, kanopi ve silah kapakları.
 - **Mühimmat:** Gövde içi yuvalara ve kanat altı pilonlara Gökdoğan, Bozdoğan, SOM-J ve TEBER-82 yüklenebilir.
-- **Boyalar:** Boyasız P1, Türk Hava Kuvvetleri ve başka ülkelerin boyaları. Desen, renk, amblem ve kuyruk yazısı seçilerek kişisel kamuflaj da yapılabilir.
+- **Boyalar:** Varsayılan boyasız P1, Türk Hava Kuvvetleri ve başka ülkelerin boyaları. Desen, renk, amblem ve kuyruk yazısı seçilerek kişisel kamuflaj da yapılabilir.
 - **Hava ve ışık:** Kış ikindisi, açık öğle, gün batımı ve mehtaplı gece.
 - **Kameralar:** Sinema, takip, yandan, önden, alttan, üstten ve yanından geçiş.
+- **Sıfırlama:** "Her şeyi sıfırla" düğmesi bütün ayarları ilk hâline döndürür ve kişisel kamuflajı siler.
 - **Telefon desteği:** Dokunmatik kumanda kolu ve gaz.
 
 ## Çalıştırma

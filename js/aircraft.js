@@ -238,13 +238,35 @@ window.K = window.K || {};
       const bw = lin([[15.2, 0.35], [17.2, 0.3], [18.6, 0.18], [19.2, 0.05]]);
       b.grid((s, v) => { const w = bw(s), a = v * 2 * Math.PI, cx = 1.88 + 0.1 * sm(16, 17, s), e = p => Math.sign(p) * Math.pow(Math.abs(p), 0.5); return [m * (cx + e(Math.cos(a)) * w * 0.72), 0.02 + e(Math.sin(a)) * w * 0.52, s]; }, [15.2, 16, 17.2, 18, 18.6, 19.2], seq(0, 1, 16), (x, y, s) => K.uvTop(s, x), (x, y, s) => [x - m * (1.88 + 0.1 * sm(16, 17, s)), y - 0.02, 0]);
     }
-    // Arka kapanış ve orta kuyruk iğnesi
-    b.grid((s, v) => { const t = clamp((s - 16) / 2.85, 0, 1), w = lerp(0.42, 0.13, t * t), h = lerp(0.34, 0.09, t), a = v * 2 * Math.PI, e = p => Math.sign(p) * Math.pow(Math.abs(p), 0.6); return [e(Math.cos(a)) * w, 0.03 + e(Math.sin(a)) * h, s]; }, seq(16, 18.85, 8), seq(0, 1, 18), (x, y, s) => y > 0.03 ? K.uvTop(s, x) : K.uvBot(s, x), (x, y) => [x, y - 0.03, 0]);
+    // İki lüle arasındaki kuyruk uzantısı (P1'in taksi testi fotoğraflarından): gövde sırtının devamı olan,
+    // arkaya doğru daralan düz yüzeyli üst kutu, altında daha önce biten köşeli bölme, beşgen uç
+    {
+      const hw = cub([[16, 0.43], [17.05, 0.43], [17.3, 0.405], [17.65, 0.325], [18.05, 0.262], [18.4, 0.222], [18.8, 0.19]]), yt = cub([[16, 0.26], [17.05, 0.315], [17.6, 0.285], [18.8, 0.18]]), yu = lin([[16, -0.13], [17.05, -0.13], [18.8, -0.035]]), yl = cub([[16, -0.38], [17.05, -0.43], [17.6, -0.4], [18.2, -0.315]]);
+      const E0 = 18.8, E1 = 19.03, C1 = 18.2, C2 = 18.46, ch = 0.045, su = [16, 16.6, 17.05, ...seq(17.05, E0, 14).slice(1)], sl = [16, 16.6, 17.05, ...seq(17.05, C1, 9).slice(1)], hl = s => hw(s) - 0.022, cl = 0.075, yP = yl(C1) + cl, vP = cl / (yu(C2) - yl(C1)), sP = lerp(C1, C2, vP);
+      const strip = (ss, p, q, uf, n) => b.grid((s, v) => { const a = p(s), c = q(s); return [lerp(a[0], c[0], v), lerp(a[1], c[1], v), s]; }, ss, [0, 1], uf, () => n);
+      strip(su, s => [-hw(s) + ch, yt(s)], s => [hw(s) - ch, yt(s)], uTop, [0, 1, 0]);
+      strip(su, s => [-hw(s), yu(s)], s => [hw(s), yu(s)], uBot, [0, -1, 0]);
+      strip(sl, s => [-hl(s) + cl, yl(s)], s => [hl(s) - cl, yl(s)], uBot, [0, -1, 0]);
+      for (const m of [1, -1]) {
+        strip(su, s => [m * (hw(s) - ch), yt(s)], s => [m * hw(s), yt(s) - ch], uTop, [m, 1, 0]);
+        strip(su, s => [m * hw(s), yt(s) - ch], s => [m * hw(s), yu(s)], uSide, [m, 0, 0]);
+        strip(sl, s => [m * hl(s), yu(s)], s => [m * hl(s), yl(s) + cl], uSide, [m, 0, 0]);
+        strip(sl, s => [m * hl(s), yl(s) + cl], s => [m * (hl(s) - cl), yl(s)], uBot, [m, -1, 0]);
+        // Alt bölmenin yan yüzü eğik arka kapağa kadar sürer
+        b.quad([m * hl(C1), yu(C1), C1], [m * hl(C2), yu(C2), C2], [m * hl(sP), yP, sP], [m * hl(C1), yP, C1], uSide, () => [m, 0, 0]);
+        b.quad([m * hl(C1), yP, C1], [m * hl(sP), yP, sP], [m * (hl(C1) - cl), yl(C1), C1], [m * (hl(C1) - cl), yl(C1), C1], uBot, () => [m, -1, 0]);
+        // Uç: yanları ortada düşey bir kenarda buluşur
+        b.quad([m * hw(E0), yt(E0) - ch, E0], [0, 0.115, E1], [0, 0.015, E1], [m * hw(E0), yu(E0), E0], (x, y, s) => K.uvSide(s, y, m > 0), () => [m, 0, 0.8]);
+        b.quad([0, yt(E0), E0], [m * (hw(E0) - ch), yt(E0), E0], [m * hw(E0), yt(E0) - ch, E0], [0, 0.115, E1], uTop, () => [0, 1, 0.3]);
+        b.quad([0, yu(E0), E0], [m * hw(E0), yu(E0), E0], [0, 0.015, E1], [0, 0.015, E1], uBot, () => [0, -1, 0.2]);
+      }
+      const back = v => [lerp(yl(C1), yu(C2), v), lerp(C1, C2, v)];
+      b.grid((u, v) => { const [y, s] = back(v), w = lerp(hl(C1) - cl, hl(C2), Math.min(1, v / vP)); return [u * w, y, s]; }, [-1, 0, 1], [0, vP, 1], uBot, () => [0, -0.6, 1]);
+    }
     add(b.geo(), skin);
     const bulk = new T.Shape(); { const L = 26; for (let i = 0; i <= L; i++) { const x = lerp(-1.95, 1.95, i / L); i ? bulk.lineTo(x, topY(x, 17.04)) : bulk.moveTo(x, 0); } for (let i = L; i >= 0; i--) { const x = lerp(-1.6, 1.6, i / L), a = Math.abs(x); bulk.lineTo(x, yB(17.05) + 0.18 * Math.exp(-Math.pow(a / 0.45, 2)) + 0.3 * Math.pow(a / 1.7, 8)); } }
     for (const m of [1, -1]) { const h = new T.Path(); h.absarc(m * 1.08, 0, 0.5, 0, Math.PI * 2); bulk.holes.push(h); }
     const bk = add(new T.ShapeGeometry(bulk, 24), M.black); bk.position.z = 17.03 - CG;
-    const tip = add(new T.SphereGeometry(0.1, 12, 8), M.black); tip.position.set(0, 0.03, 18.86 - CG);
 
     // --- Kanatlar
     const wF = lin([[2.0, 9.33], [2.32, 9.6], [6.7, 13.2]]), wR = lin([[2.0, 16.13], [2.9, 15.9], [6.7, 14.9]]);
@@ -364,11 +386,11 @@ window.K = window.K || {};
     const prb = A.probe = new T.Group(); root.add(prb);
     { const t1 = add(new T.CylinderGeometry(0.012, 0.03, 1.5, 10), M.chrome, prb); t1.rotation.x = -Math.PI / 2; t1.position.set(0, -0.13, -0.72 - CG); for (const [x, y] of [[0.06, 0], [0, 0.06]]) { const v = add(new T.BoxGeometry(x ? 0.12 : 0.006, y ? 0.12 : 0.006, 0.09), M.chrome, prb); v.position.set(x, -0.13 + y, -1.05 - CG); } }
     const dot = (c, x, y, s, r) => { const o = new T.Mesh(new T.SphereGeometry(r || 0.035, 10, 8), new T.MeshBasicMaterial({ color: c })); o.position.set(x, y, s - CG); root.add(o); return o; };
-    dot('#ff2a20', -6.7, dih(6.7), 13.5); dot('#28ff6a', 6.7, dih(6.7), 13.5); dot('#ffffff', 0, 0.12, 18.9);
+    dot('#ff2a20', -6.7, dih(6.7), 13.5); dot('#28ff6a', 6.7, dih(6.7), 13.5); dot('#ffffff', 0, 0.065, 19.03, 0.028);
     const gs = document.createElement('canvas'); gs.width = gs.height = 64; { const c = gs.getContext('2d'), r = c.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.25, 'rgba(255,255,255,.35)'); r.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = r; c.fillRect(0, 0, 64, 64); }
     const gt = new T.CanvasTexture(gs); A.glowTex = gt;
     const glow = (c, x, y, s, k) => { const o = new T.Sprite(new T.SpriteMaterial({ map: gt, color: c, blending: T.AdditiveBlending, depthWrite: false, transparent: true })); o.position.set(x, y, s - CG); o.scale.setScalar(k); root.add(o); return o; };
-    A.nav = [glow('#ff3a28', -6.75, dih(6.7), 13.5, 0.9), glow('#30ff70', 6.75, dih(6.7), 13.5, 0.9), glow('#ffffff', 0, 0.12, 18.95, 0.7)]; A.strobe = [glow('#ffffff', 0, 0.98, 10.2, 1.6), glow('#ffffff', 0, -1.2, 5.6, 1.6)];
+    A.nav = [glow('#ff3a28', -6.75, dih(6.7), 13.5, 0.9), glow('#30ff70', 6.75, dih(6.7), 13.5, 0.9), glow('#ffffff', 0, 0.065, 19.08, 0.5)]; A.strobe = [glow('#ffffff', 0, 0.98, 10.2, 1.6), glow('#ffffff', 0, -1.2, 5.6, 1.6)];
     A.abGlow = [glow('#ff8a45', 1.08, 0, 18.3, 2.6), glow('#ff8a45', -1.08, 0, 18.3, 2.6)];
 
     // --- İniş takımı

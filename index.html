@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>KAAN uçuş simülatörü</title>
-<meta name="claude:search" content="Tarayıcıda çalışan 3B KAAN savaş uçağı uçuş simülatörü. Uçuş gerçek kıyı ve yükseklik verisiyle kurulan İstanbul Boğazı üstünde ya da Ankara çevresinde başlar. Uçak dışarıdan izlenir ve uçurulur; iniş takımı, kanopi ve silah kapakları açılıp kapanır, mühimmat yüklenir, boyasız P1, Türk Hava Kuvvetleri ve başka ülkelerin boyaları ya da kişisel kamuflaj seçilir. WebGPU ile çalışır, istenirse klasik WebGL sürümüne geçilir. Three.js flight simulator, KAAN fighter jet, livery editor.">
+<meta name="claude:search" content="Tarayıcıda çalışan 3B KAAN savaş uçağı uçuş simülatörü. Uçuş gerçek kıyı ve yükseklik verisiyle kurulan İstanbul Boğazı üstünde ya da Ankara çevresinde başlar. Uçak dışarıdan izlenir ve uçurulur; iniş takımı, kanopi ve silah kapakları açılıp kapanır, mühimmat yüklenir, boyasız P1, Türk Hava Kuvvetleri ve başka ülkelerin boyaları ya da kişisel kamuflaj seçilir. Bütün ayarlar tek düğmeyle ilk hâline döner. WebGPU ile çalışır, istenirse klasik WebGL sürümüne geçilir. Three.js flight simulator, KAAN fighter jet, livery editor.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="css/style.css">
@@ -83,6 +83,10 @@
         <label class="chk"><input id="fSlow" type="checkbox"> Ağır çekim</label>
         <button id="bHide" type="button" class="wide">Arayüzü gizle</button>
       </section>
+    </div>
+    <div id="reset">
+      <button id="bReset" type="button">Her şeyi sıfırla</button>
+      <div id="rAsk" role="group" aria-label="Sıfırlama onayı" hidden><p>Boya, silah, uçuş ve kamera ayarların ilk hâline döner. Kendi kamuflajın silinir.</p><button id="rYes" type="button">Evet, sıfırla</button><button id="rNo" type="button">Vazgeç</button></div>
     </div>
   </aside>
 </div>

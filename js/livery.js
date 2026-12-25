@@ -234,7 +234,9 @@ window.K = window.K || {};
         L([[17.0, 2.9 * m], [19.6, 3.1 * m]]); L([[17.4, 2.2 * m], [18.4, 4.8 * m]]); L([[17.9, 3.9 * m], [19.4, 4.0 * m]]);
         c.strokeRect(6.7, 0.8 * m - 0.22, 0.6, 0.44); c.strokeRect(9.0, 1.7 * m - 0.2, 0.7, 0.4); c.strokeRect(11.9, 0.95 * m - 0.2, 0.55, 0.4); c.strokeRect(12.2, 3.0 * m - 0.17, 0.4, 0.34);
       }
+      for (const s of [17.42, 18.12]) L([[s, -0.45], [s, 0.45]]); c.strokeRect(17.55, -0.13, 0.44, 0.26);
       riv();
+      for (const s of [17.38, 17.47, 18.07, 18.17, 18.74]) L([[s, -0.4], [s, 0.4]]); for (const m of [1, -1]) L([[17.1, 0.35 * m], [17.45, 0.33 * m], [18.05, 0.18 * m], [18.76, 0.12 * m]]);
       for (const s of [6.18, 7.3, 8.58, 9.3, 10.3, 11.48, 12.2, 13.1, 14.28, 15.48]) L([[s, -2.2], [s, 2.2]]);
       for (const m of [1, -1]) { for (const x of [0.7, 1.4, 1.95]) L([[6.2, x * m], [16.4, x * m]]); L([[10.35, 2.4 * m], [13.7, 6.4 * m]]); L([[14.6, 2.6 * m], [13.9, 6.3 * m]]); L([[12.1, 2.4 * m], [13.65, 5.2 * m]]); L([[11.4, 3.78 * m], [14.5, 3.68 * m]]); L([[12.8, 5.38 * m], [14.2, 5.33 * m]]); L([[17.2, 2.4 * m], [18.2, 4.7 * m]]); }
     });
@@ -251,7 +253,9 @@ window.K = window.K || {};
         L([[17.0, 2.9 * m], [19.6, 3.1 * m]]); L([[17.4, 2.2 * m], [18.4, 4.8 * m]]);
         c.strokeRect(13.0, 1.4 * m - 0.2, 0.5, 0.4); c.strokeRect(14.9, 0.4 * m - 0.15, 0.5, 0.3);
       }
+      for (const s of [17.42, 18.0]) L([[s, -0.45], [s, 0.45]]);
       riv();
+      for (const s of [17.47, 17.95, 18.7]) L([[s, -0.4], [s, 0.4]]);
       for (const s of [6.2, 12.0, 13.8, 14.7, 15.8, 16.3]) L([[s, -1.7], [s, 1.7]]);
       for (const m of [1, -1]) { L([[6, 1.12 * m], [16.5, 1.1 * m]]); L([[10.35, 2.4 * m], [13.7, 6.4 * m]]); L([[14.6, 2.6 * m], [13.9, 6.3 * m]]); }
     });
@@ -261,7 +265,9 @@ window.K = window.K || {};
       for (const s of [3.1, 4.35]) L([[s, 0.2], [s, -1.2]]);
       for (const s of [6.3, 11.6, 13.4, 15.2, 16.3]) L([[s, 0.1], [s, -1.2]]);
       L([[5.8, -0.18], [17, -0.12]]); c.strokeRect(7.2, -0.93, 3.2, 0.62); c.strokeRect(3.3, -0.72, 0.8, 0.42);
+      for (const s of [17.42, 18.12]) L([[s, 0.35], [s, -0.45]]);
       riv();
+      for (const s of [17.47, 18.07, 18.17, 18.74]) L([[s, 0.25], [s, -0.4]]); L([[17.2, 0.2], [18.76, 0.09]]); L([[17.2, -0.33], [18.15, -0.25]]);
       for (const s of [2.2, 3.18, 3.75, 4.42, 6.0, 6.38, 11.0, 11.68, 12.5, 13.48, 14.3, 15.28]) L([[s, 0.1], [s, -1.15]]);
       L([[1.9, -0.1], [4.5, 0.0]]); L([[5.85, -0.1], [17, -0.05]]); L([[5.9, -1.02], [16.5, -0.95]]);
     });
@@ -320,16 +326,18 @@ window.K = window.K || {};
       // Panel tonları: birbirine yakın beyazlar
       for (let i = 0; i < 46; i++) { const s = 6 + hash(i, 1, 3) * 10, x = hash(i, 2, 3) * 4 - 2; g.fillStyle = hash(i, 3, 3) > 0.5 ? 'rgba(255,255,255,.22)' : 'rgba(190,186,168,.22)'; g.fillRect(s, x, 0.5 + hash(i, 4, 3) * 1.1, 0.3 + hash(i, 5, 3) * 0.6); }
       g.fillStyle = comp; both(g, [[6.6, 1.25], [6.6, 1.95], [7.3, 1.98], [7.3, 1.25]], () => g.fill()); both(g, [[13.4, 0.9], [13.4, 1.25], [13.75, 1.25], [13.75, 0.9]], () => g.fill());
-      g.fillStyle = prim; g.fillRect(14.25, -0.42, 0.75, 0.84); g.fillRect(15.8, -0.45, 1.3, 0.9);
+      g.fillStyle = prim; g.fillRect(14.25, -0.42, 0.75, 0.84); g.fillRect(15.83, -0.47, 1.5, 0.94);
+      g.strokeStyle = '#f2f1ea'; g.lineWidth = 0.05; poly(g, [[16.3, -0.36], [15.93, -0.36], [15.93, 0.36], [16.3, 0.36]]); g.stroke();
       both(g, [[16.75, 0.4], [16.6, 0.7], [16.75, 0.95], [16.6, 1.2], [16.75, 1.45], [16.6, 1.75], [17.1, 1.8], [17.1, 0.4]], () => g.fill());
       g.fillStyle = blk; g.beginPath(); g.ellipse(14.6, 0.18, 0.1, 0.08, 0, 0, 7); g.ellipse(14.6, -0.18, 0.1, 0.08, 0, 0, 7); g.fill();
     });
-    // Kuyruk iğnesi ve motor yanı kirişlerin arka ucu: koyu metal
-    for (const id of ['top', 'bot']) region(g, id, () => { g.fillStyle = '#34373d'; g.fillRect(17.75, -0.45, 1.3, 0.9); both(g, [[17.6, 1.5], [17.6, 2.1], [19.3, 2.1], [19.3, 1.5]], () => g.fill()); });
-    region(g, 'bot', () => { g.fillStyle = prim; both(g, [[16.6, 0.3], [16.6, 1.7], [17.1, 1.7], [17.1, 0.3]], () => g.fill()); });
+    // Motor yanı kirişlerin arka ucu: koyu metal
+    for (const id of ['top', 'bot']) region(g, id, () => { g.fillStyle = '#34373d'; both(g, [[17.6, 1.5], [17.6, 2.1], [19.3, 2.1], [19.3, 1.5]], () => g.fill()); });
+    region(g, 'bot', () => { g.fillStyle = '#8d9196'; g.fillRect(17.0, -0.45, 1.8, 0.9); g.fillStyle = prim; both(g, [[16.6, 0.3], [16.6, 1.7], [17.1, 1.7], [17.1, 0.3]], () => g.fill()); });
     for (const id of ['sR', 'sL']) region(g, id, () => {
       g.fillStyle = mix(base, '#b9b8b0', 0.45); g.fillRect(1.8, -1.3, 15.3, 1.5);
       g.fillStyle = prim; poly(g, [[5.6, 0.2], [5.95, 0.2], [6.05, -1.3], [5.6, -1.3]]); g.fill(); g.fillRect(4.35, -1.3, 0.28, 1.5); g.fillRect(16.65, -1.2, 0.5, 1.5);
+      g.fillStyle = '#8d9196'; g.fillRect(17.0, -0.6, 1.8, 0.62); g.fillStyle = base; g.fillRect(17.0, 0.02, 1.8, 0.4); // kuyruk uzantısı: beyaz üst, gri alt
       g.strokeStyle = prim; g.lineWidth = 0.05; poly(g, [[5.6, 0.02], [9.6, -0.02]]); g.stroke();
     });
     for (const id of ['fR', 'fL']) region(g, id, () => {
@@ -406,6 +414,8 @@ window.K = window.K || {};
       g.fillStyle = cfg.e; g.globalAlpha = 0.5;
       both(g, [[9.5, 2.3], [13.2, 6.72], [13.42, 6.72], [9.9, 2.3]], () => g.fill()); g.globalAlpha = 1;
     });
+    // Kuyruk uzantısının beşgen ucu
+    for (const [id, a, h] of [['top', -0.3, 0.6], ['bot', -0.3, 0.6], ['sR', -0.1, 0.4], ['sL', -0.1, 0.4]]) region(g, id, () => { g.fillStyle = cfg.pat === 'proto' ? '#6b7078' : cfg.r; g.fillRect(18.8, a, 0.3, h); });
     structure(g, 'rgba(24,26,30,.5)', 'rgba(24,26,30,.28)', 1);
     sensors(cfg); weather(cfg); markings(cfg);
     g.setTransform(ppm, 0, 0, ppm, 0, 0);

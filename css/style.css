@@ -53,6 +53,9 @@ header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-be
 #body h2{font-size:19px;line-height:1.15;font-weight:600;margin:20px 0 8px}#body h2:first-child{margin-top:4px}
 #body p{margin:10px 0;color:var(--dim)}
 #livs h2{margin-top:16px}
+#reset{flex:none;border-top:1px solid var(--line);padding:8px calc(16px + var(--sr)) calc(8px + var(--sb)) 16px}
+#reset button{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:6px;background:#fbfaf5;font-weight:600}
+#reset #bReset{width:100%}#reset #rYes{background:var(--red);border-color:var(--red);color:#fff;margin-right:8px}#reset p{margin:2px 0 8px;font-size:15px;line-height:1.35}
 .livs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .livs button{display:grid;grid-template-columns:38px minmax(0,1fr);align-items:center;gap:9px;min-height:50px;padding:5px 8px 5px 5px;text-align:left;line-height:1.15;border:2px solid transparent;border-radius:6px;background:#fbfaf5}
 .livs button[aria-pressed=true]{border-color:var(--ink);background:var(--prime)}
